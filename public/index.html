@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEADPOOL · The graveyard of failed Solana tokens</title>
+<meta name="description" content="Walk a 3D graveyard of dead Solana tokens, replay how each one died, and check whether a living token is following the same path. Data by CoinGecko API.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Spectral:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="world" aria-label="3D graveyard of failed Solana tokens. Use the Registry button for a list view."></canvas>
+
+<div id="loading"><div class="dig">DEADPOOL</div><p id="loadmsg">Digging up the dead…</p></div>
+
+<header id="top">
+  <div class="brand">
+    <h1>DEADPOOL</h1>
+    <p>The graveyard of failed Solana tokens</p>
+  </div>
+  <div id="stats" aria-live="polite"></div>
+  <div class="actions">
+    <input id="search" type="search" placeholder="Find a grave: symbol or mint" aria-label="Search graves" autocomplete="off">
+    <button id="btnRegistry" class="ghost-btn">Registry</button>
+    <button id="btnSeance" class="ghost-btn ecto">Hold a séance</button>
+    <button id="btnWallet" class="ghost-btn">Connect wallet</button>
+  </div>
+</header>
+
+<nav id="legend" aria-label="Causes of death"></nav>
+
+<aside id="panel" class="panel" hidden>
+  <button class="close" aria-label="Close panel">×</button>
+  <div id="panelBody"></div>
+</aside>
+
+<div id="tooltip" hidden></div>
+<div id="toasts" aria-live="assertive"></div>
+
+<dialog id="registry">
+  <div class="reg-head">
+    <h2>Registry of the Dead</h2>
+    <input id="regSearch" type="search" placeholder="Filter…" aria-label="Filter registry">
+    <button class="close" aria-label="Close registry">×</button>
+  </div>
+  <div class="reg-scroll"><table id="regTable"></table></div>
+</dialog>
+
+<footer id="attrib">
+  <span>Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a></span>
+  <span id="harvested"></span>
+  <span class="hint">WASD / arrows to walk · Q/E turn · Shift run · H gate · drag to look · click a headstone</span>
+</footer>
+
+<script type="module" src="/ui.js"></script>
+</body>
+</html>

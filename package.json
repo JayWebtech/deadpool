@@ -1,0 +1,13 @@
+{
+  "name": "deadpool",
+  "version": "1.0.0",
+  "description": "DEADPOOL: a 3D graveyard of failed Solana tokens, with Death Replay. Data by CoinGecko API.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "harvest": "node scripts/harvest.js",
+    "test": "node --test test/"
+  }
+}
